@@ -1,0 +1,45 @@
+{
+  "files_created": [
+    "backend/pyproject.toml",
+    "backend/.env.example",
+    "backend/.pre-commit-config.yaml",
+    "backend/Dockerfile",
+    "backend/.dockerignore",
+    "backend/src/__init__.py",
+    "backend/src/config.py",
+    "backend/src/main.py",
+    "backend/tests/__init__.py",
+    "backend/tests/conftest.py",
+    "backend/tests/test_main.py",
+    "backend/tests/test_config.py"
+  ],
+  "files_modified": [
+    ".gitignore",
+    "README.md"
+  ],
+  "decisions": [
+    {
+      "what": "Overwrote existing .gitignore with the spec-defined Python+IDE+Docker pattern set",
+      "why": "Spec 001 enumerated an exact pattern list (Python artifacts, IDE configs, Docker patterns) and explicitly excluded node_modules; reusing the broader pre-existing list would have added scope beyond the spec."
+    },
+    {
+      "what": "Preserved the existing README intro paragraph and appended new onboarding sections",
+      "why": "Spec 002 instructed to keep the existing project description intact and append new sections (Prerequisites, Setup, Docker, Code Quality, Testing, etc.)."
+    },
+    {
+      "what": "Used pytest_asyncio.fixture for the async_client fixture",
+      "why": "pytest-asyncio 0.23 (declared in pyproject.toml) requires async fixtures to be declared with pytest_asyncio.fixture rather than pytest.fixture so that the AsyncClient context manager is awaited correctly."
+    },
+    {
+      "what": "Used Pydantic v2-style class Config inside Settings",
+      "why": "Spec 009 explicitly requested env_file, env_file_encoding, and case_sensitive on a Config inner class; pydantic-settings still honours this form for backwards compatibility."
+    }
+  ],
+  "tools_used": [
+    "Read",
+    "Write",
+    "Bash"
+  ]
+}
+</content>
+</invoke>
